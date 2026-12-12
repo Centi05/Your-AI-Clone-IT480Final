@@ -185,6 +185,7 @@ Required contents, in the order the manual lists them:
 - [ ] How each of the four notifications is triggered (incl. how we detect "chat over")
 - [ ] Four labeled Pushover screenshots ("Scenario 1: Chat started", etc.), ideally next to the Gradio chat that triggered each
 - [ ] Guardrail test log: question, expected, actual, pass/fail, fix
+- [ ] Note (Chris asked to include): documents are hardcoded in the notebook because the manual requires a self-contained notebook. In production they'd live in storage (S3/Blob/SharePoint/DB), a separate ingestion pipeline would parse, chunk, embed and upsert them when they change, and the chat app would only query an already-running vector DB (hosted Chroma, pgvector, Pinecone). Benefits: update content without redeploying, scale to many docs, access control separate from code.
 
 ---
 
