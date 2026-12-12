@@ -20,7 +20,7 @@ Your-AI-Clone-IT480Final/
 ├── .gitignore                         # Ignores .env, chroma_db/, __pycache__, .ipynb_checkpoints
 ├── .env.example                       # Key NAMES only, no values (template for .env)
 ├── requirements.txt                   # Pinned libraries the notebook installs
-├── LastName_Chris_AIClone.ipynb        # THE submission notebook (documents live inside it)
+├── AIClone.ipynb                      # THE submission notebook (renamed LastName_Chris_AIClone.ipynb at submission) (documents live inside it)
 ├── docs/
 │   ├── LastName_Chris_AIClone.docx     # Submission documentation (built at the end)
 │   ├── guardrail_test_log.md          # Working copy of the test log, pasted into the DOCX
@@ -42,11 +42,10 @@ Your-AI-Clone-IT480Final/
 
 `.env.example`:
 ```
-OPENAI_API_KEY=
+GEMINI_API_KEY=
 PUSHOVER_USER=
 PUSHOVER_TOKEN=
 ```
-(Swap the LLM key name if we use a different provider; see section 3.)
 
 ---
 
@@ -57,8 +56,8 @@ PUSHOVER_TOKEN=
 - **Why:** graders read top to bottom; this orients them.
 
 ### Part 1 – Setup: installs, imports, keys
-- `%pip install` the libraries (`openai`, `chromadb`, `python-dotenv`, `requests`, `gradio`, and the embedding library).
-- `load_dotenv(override=True)`, read keys with `os.getenv`, and print only **whether** each key was found (`"OpenAI key loaded: True"`), never the key itself.
+- `%pip install` the libraries (`google-genai`, `chromadb`, `python-dotenv`, `requests`, `gradio`).
+- `load_dotenv(override=True)`, read keys with `os.getenv`, and print only **whether** each key was found (`"GEMINI_API_KEY found"`), never the key itself.
 - **Why:** the manual says to check that *"no key appears in your code or in any cell output."* Printing a boolean proves setup worked without leaking anything.
 
 ### Part 2 – Documents (inside the notebook)
@@ -167,13 +166,12 @@ Written as a Python string, built from these blocks:
 
 ---
 
-## 3. Model choices (to confirm)
+## 3. Model choices (provider: Google Gemini)
 
-The manual leaves the choice to us but requires a justification (quality, cost, speed). Use whatever the **class notebook** used if you have access to it, since the manual says to follow its structure. Recommended defaults:
-
-- **LLM:** a small, cheap tool-calling chat model such as OpenAI `gpt-4o-mini` / `gpt-4.1-mini`. *Why:* reliable function calling (we need 3 tools), low cost for lots of test runs, fast replies.
-- **Embeddings:** OpenAI `text-embedding-3-small` (same API key, cheap, strong retrieval) **or** the free local `all-MiniLM-L6-v2` via `sentence-transformers` (no cost, no extra key). *Why:* our corpus is a few pages, so either is plenty; the Part 5 retrieval test is the evidence.
-- **Pushover note:** Pushover gives a free 30-day trial, then a one-time license per device platform. That's the only potentially paid piece, and the trial covers the deadline.
+- **LLM:** `gemini-3.5-flash-lite`. *Why:* supports function calling (we need 3 tools), fast, and Google's cheapest current model, which matters for many test runs. Fallback if tool calls are unreliable: `gemini-3.6-flash`.
+- **Embeddings:** `gemini-embedding-001`. *Why:* same API key, and `task_type` (RETRIEVAL_DOCUMENT vs RETRIEVAL_QUERY) improves retrieval. The Part 5 retrieval test is the evidence.
+- **SDK:** `google-genai` (Google's official Python SDK).
+- **Pushover note:** Pushover gives a free 30-day trial, then a one-time license per device platform. The trial covers the deadline.
 
 ---
 
